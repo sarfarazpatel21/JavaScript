@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        .team-img{
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>The Brooklyn Agency</h1>
+    <div id="container">
+    <!--<img class="team-img" src="Shoe.jpg" alt="">
+    <img class="team-img" src="Station.jpg" alt="">
+    <img class="team-img" src="show.jpg" alt=""> -->
+</div>
+    <script>
+      const imgs = [
+        "shoe.jpg",
+        "Station.jpg",
+        "show.jpg"
+      ]
+
+      let container = document.getElementById('container');
+      function renderImages(){
+        let imgsDOM = "";
+      for(let i=0; i<imgs.length; i++){
+      imgsDOM += ` <img class="team-img" src="${imgs[i]}" alt="employee in the company">`
+      }
+      container.innerHTML = imgsDOM;
+    }
+    renderImages();
+    </script>
+</body>
+</html>

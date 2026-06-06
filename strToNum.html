@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      main {
+        width: 300px;
+        min-height: 200px;
+        background-color: rgb(163, 93, 225);
+        font-size: 20px;
+        padding: 20px;
+        border-radius: 20px;
+        font-weight: 900;
+        margin: auto;
+      }
+      #num1 {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      #num2 {
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      button {
+        width: 100%;
+        box-sizing: border-box;
+        background-color: white;
+        font-weight: bold;
+        padding: 10px;
+        margin-top: 4px;
+      }
+      h1 {
+        text-align: center;
+      }
+      #result {
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>My Little Calculator</h1>
+      <form id="form">
+        <label for="num1">First Number</label>
+        <input type="number" name="num1" id="num1" placeholder="0" />
+
+        <label for="num2">Second Number</label>
+        <input type="number" name="num2" id="num2" placeholder="0" />
+
+        <button id="btn-add">Add Numbers</button>
+      </form>
+      <h2 id="result">0 + 0 = 0</h2>
+    </main>
+
+    <script>
+      const form = document.getElementById("form");
+      const numOne = document.getElementById("num1");
+      const numTwo = document.getElementById("num2");
+      const Result = document.getElementById("result");
+
+      //form event listener
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const numOneVal = Number(numOne.value);
+        const numTwoVal = Number(numTwo.value);
+
+        console.log(`numOneVal is of type: ${typeof numOneVal}, with a value of ${numOneVal}`);
+        console.log(`numTwoVal is of type: ${typeof numTwoVal}, with a value of ${numTwoVal}`);
+
+        Result.innerText = `${numOneVal} + ${numTwoVal} = ${numOneVal + numTwoVal}`;
+      });
+    </script>
+  </body>
+</html>

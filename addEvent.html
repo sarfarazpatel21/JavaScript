@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #container{
+            width: 200px;
+            min-height: 40px;
+            background-color: rgb(117, 17, 205);
+            font-size: 20px;
+            padding: 10px;
+            text-align: center;
+            font-weight: 900;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <p>Open the Box</p>
+    </div>
+
+    <script>
+        const container = document.getElementById("container");
+        container.addEventListener("click", function(){
+            console.log("I want to open the box");
+        })
+    </script>
+</body>
+</html>

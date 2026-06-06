@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button{
+            width: 200px;
+            min-height: 40px;
+            background-color: rgb(117, 17, 205);
+            font-size: 20px;
+            padding: 10px;
+            text-align: center;
+            font-weight: 900;
+            color: white;
+            cursor: pointer;
+        }
+        p{
+            font-size: 20px;
+            font-weight: 900;
+            color: rgb(205, 17, 45);
+        }
+    </style>
+</head>
+<body>
+    <div id="container"> 
+    </div>
+    <script>
+        let container = document.getElementById("container");
+        container.innerHTML = "<button onclick='buy()'>Buy</button>";
+
+    function buy(){
+        container.innerHTML += "<p>Thank you for buying</p>"
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      .container {
+        border: 1px solid black;
+        width: 550px;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 25px;
+      }
+      h1 {
+        margin-top: 20px;
+      }
+
+      .top-section {
+        background: #6943ff;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      #input-el {
+        width: 120px;
+        height: 80px;
+        font-size: 48px;
+        text-align: center;
+        border: 2px solid #b295ff;
+        border-radius: 5px;
+        background: transparent;
+        color: white;
+        margin: 10px 0 20px 0;
+      }
+
+      #convert-btn {
+        padding: 10px 25px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        background: white;
+        margin-bottom: 20px;
+        font-weight: 500;
+      }
+
+      .bottom-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: #f4f4f4;
+      }
+
+      .card {
+        margin-top: 10px;
+        background: white;
+        border-radius: 5px;
+        padding: 20px;
+        margin-bottom: 20px;
+        text-align: center;
+        width: 450px;
+      }
+
+      .card h2 {
+        color: #5a537b;
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        color: #353353;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <section class="top-section">
+        <h1>Metric/Imperial Unit Conversion</h1>
+        <input type="text" id="input-el" value="20" />
+        <button id="convert-btn">Convert</button>
+      </section>
+
+      <section class="bottom-section">
+        <div class="card">
+          <h2>Length (Meter/Feet)</h2>
+          <p id="length-el"></p>
+        </div>
+
+        <div class="card">
+          <h2>Volume (Liters/Gallons)</h2>
+          <p id="volume-el"></p>
+        </div>
+
+        <div class="card">
+          <h2>Mass (Kilograms/Pounds)</h2>
+          <p id="mass-el"></p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      //1 meter = 3.281 feet
+      // 1 liter = 0.264 gallon
+      //1 kilogram = 2.204 pound
+
+      let inputEl = document.getElementById("input-el");
+      let convertBtn = document.getElementById("convert-btn");
+      let lengthEl = document.getElementById("length-el");
+      let volumeEl = document.getElementById("volume-el");
+      let massEl = document.getElementById("mass-el");
+
+      convertBtn.addEventListener("click", function () {
+        const value = Number(inputEl.value);
+
+        const metersToFeet = (value * 3.381).toFixed(3);
+        const feetToMeters = (value / 3.381).toFixed(3);
+
+        const litersToGallons = (value * 0.264).toFixed(3);
+        const gallonsToLiters = (value / 0.264).toFixed(3);
+
+        const kilosToPounds = (value * 2.204).toFixed(3);
+        const poundsToKilos = (value / 2.204).toFixed(3);
+
+        lengthEl.textContent = `${value} meters = ${metersToFeet} feet | ${value} feet = ${feetToMeters} meters`;
+
+        volumeEl.textContent = `${value} liters = ${litersToGallons} gallons | ${value} gallons = ${gallonsToLiters} liters`;
+
+        massEl.textContent = `${value} kilos = ${kilosToPounds} pounds | ${value} pounds = ${poundsToKilos} kilos`;
+      });
+    </script>
+  </body>
+</html>
